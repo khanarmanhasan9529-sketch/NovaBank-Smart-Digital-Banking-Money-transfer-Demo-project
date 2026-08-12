@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>NovaBank — Smart Digital Banking</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- ================= LOADER ================= -->
+
+    <div class="loader" id="loader">
+      <div class="loader-logo">N</div>
+      <h2>NovaBank</h2>
+      <p>Smart Digital Banking</p>
+    </div>
+
+    <!-- ================= LOGIN MODAL ================= -->
+
+    <div class="auth-overlay" id="authOverlay">
+      <div class="auth-card">
+        <button class="auth-close" id="authClose">×</button>
+
+        <div class="auth-logo">N</div>
+
+        <!-- LOGIN -->
+
+        <div id="loginBox">
+          <span class="auth-tag">Welcome Back</span>
+
+          <h1>Login to NovaBank</h1>
+
+          <p class="auth-description">Access your smart banking dashboard.</p>
+
+          <form id="loginForm">
+            <label>Email Address</label>
+
+            <input
+              type="email"
+              id="loginEmail"
+              placeholder="Enter your email"
+              required
+            />
+
+            <label>Password</label>
+
+            <div class="password-box">
+              <input
+                type="password"
+                id="loginPassword"
+                placeholder="Enter password"
+                required
+              />
+
+              <button
+                type="button"
+                class="password-toggle"
+                onclick="togglePassword('loginPassword', this)"
+              >
+                ◉
+              </button>
+            </div>
+
+            <button class="auth-btn" type="submit">Login →</button>
+          </form>
+
+          <p class="switch-auth">
+            Don't have an account?
+            <button onclick="showSignup()">Create Account</button>
+          </p>
+        </div>
+
+        <!-- SIGNUP -->
+
+        <div id="signupBox" class="hidden">
+          <span class="auth-tag">New Customer</span>
+
+          <h1>Create Account</h1>
+
+          <p class="auth-description">Create your NovaBank demo account.</p>
+
+          <form id="signupForm">
+            <label>Full Name</label>
+
+            <input
+              type="text"
+              id="signupName"
+              placeholder="Enter your name"
+              required
+            />
+
+            <label>Email Address</label>
+
+            <input
+              type="email"
+              id="signupEmail"
+              placeholder="Enter your email"
+              required
+            />
+
+            <label>Password</label>
+
+            <div class="password-box">
+              <input
+                type="password"
+                id="signupPassword"
+                placeholder="Create password"
+                required
+              />
+
+              <button
+                type="button"
+                class="password-toggle"
+                onclick="togglePassword('signupPassword', this)"
+              >
+                ◉
+              </button>
+            </div>
+
+            <label>Confirm Password</label>
+
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Confirm password"
+              required
+            />
+
+            <button class="auth-btn" type="submit">Create Account →</button>
+          </form>
+
+          <p class="switch-auth">
+            Already have an account?
+            <button onclick="showLogin()">Login</button>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">N</div>
+
+        <div>
+          <h2>NovaBank</h2>
+          <small>Digital Banking</small>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#dashboard" class="nav-link active">
+          <span>⌂</span>
+          Dashboard
+        </a>
+
+        <a href="#accounts" class="nav-link">
+          <span>▣</span>
+          Accounts
+        </a>
+
+        <a href="#transfer" class="nav-link">
+          <span>↗</span>
+          Transfer
+        </a>
+
+        <a href="#cards" class="nav-link">
+          <span>▭</span>
+          My Cards
+        </a>
+
+        <a href="#transactions" class="nav-link">
+          <span>↔</span>
+          Transactions
+        </a>
+
+        <a href="#analytics" class="nav-link">
+          <span>◒</span>
+          Analytics
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button onclick="showToast('Help center opened')">? Help Center</button>
+
+        <button onclick="logoutUser()">⇥ Logout</button>
+      </div>
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+      <!-- TOP NAVBAR -->
+
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn">☰</button>
+
+        <div class="search">
+          <span>⌕</span>
+
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search transactions..."
+          />
+        </div>
+
+        <div class="top-actions">
+          <!-- THEME TOGGLE IN NAVBAR -->
+
+          <button class="theme-toggle" id="themeBtn" title="Toggle theme">
+            🌙
+          </button>
+
+          <button class="notification" id="notificationBtn">
+            🔔
+
+            <i></i>
+          </button>
+
+          <div class="profile">
+            <div class="avatar" id="avatar">AK</div>
+
+            <div class="profile-info">
+              <strong id="userName"> Arman Khan </strong>
+
+              <small> Premium Student </small>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ================= DASHBOARD ================= -->
+
+      <section class="dashboard" id="dashboard">
+        <!-- WELCOME -->
+
+        <div class="welcome">
+          <div>
+            <span class="welcome-tag"> Good Morning 👋 </span>
+
+            <h1>
+              Welcome back,
+              <span id="welcomeName"> Arman </span>!
+            </h1>
+
+            <p>Manage your money smarter with NovaBank.</p>
+          </div>
+
+          <button class="quick-transfer" onclick="openTransfer()">
+            + Quick Transfer
+          </button>
+        </div>
+
+        <!-- BALANCE -->
+
+        <div class="balance-grid">
+          <div class="balance-card primary">
+            <div class="balance-header">
+              <span> Available Balance </span>
+
+              <button class="eye" onclick="toggleBalance()">👁</button>
+            </div>
+
+            <h2 id="balance">₹84,560.00</h2>
+
+            <div class="balance-footer">
+              <span> •••• 4829 </span>
+
+              <strong> VISA </strong>
+            </div>
+          </div>
+
+          <!-- INCOME -->
+
+          <div class="mini-card income">
+            <div class="mini-icon">↗</div>
+
+            <div>
+              <small> Total Income </small>
+
+              <h3 id="income">₹45,000</h3>
+
+              <span class="positive"> ↑ 12.5% </span>
+            </div>
+          </div>
+
+          <!-- EXPENSE -->
+
+          <div class="mini-card expense">
+            <div class="mini-icon">↙</div>
+
+            <div>
+              <small> Total Expenses </small>
+
+              <h3 id="expense">₹18,420</h3>
+
+              <span class="negative"> ↓ 4.2% </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= QUICK ACTIONS ================= -->
+
+        <div class="section-title">
+          <div>
+            <small> Quick Actions </small>
+
+            <h2>Manage Your Money</h2>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button onclick="openTransfer()">
+            <span>↗</span>
+
+            <strong> Transfer </strong>
+
+            <small> Send money </small>
+          </button>
+
+          <button onclick="showToast('Bill payment demo opened')">
+            <span>▤</span>
+
+            <strong> Pay Bills </strong>
+
+            <small> Utilities & bills </small>
+          </button>
+
+          <button onclick="addMoney()">
+            <span>+</span>
+
+            <strong> Add Money </strong>
+
+            <small> Add demo funds </small>
+          </button>
+
+          <button onclick="downloadStatement()">
+            <span>▣</span>
+
+            <strong> Statement </strong>
+
+            <small> View statement </small>
+          </button>
+        </div>
+
+        <!-- ================= CONTENT ================= -->
+
+        <div class="content-grid">
+          <!-- TRANSACTIONS -->
+
+          <section class="panel transactions" id="transactions">
+            <div class="panel-heading">
+              <div>
+                <small> Activity </small>
+
+                <h2>Recent Transactions</h2>
+              </div>
+
+              <button onclick="showAllTransactions()">View All →</button>
+            </div>
+
+            <div class="transaction-list" id="transactionList">
+              <!-- JS TRANSACTIONS WILL LOAD HERE -->
+            </div>
+          </section>
+
+          <!-- ANALYTICS -->
+
+          <section class="panel spending" id="analytics">
+            <div class="panel-heading">
+              <div>
+                <small> Overview </small>
+
+                <h2>Spending Analytics</h2>
+              </div>
+
+              <select id="periodSelect">
+                <option>This Month</option>
+
+                <option>Last Month</option>
+              </select>
+            </div>
+
+            <div class="chart">
+              <div class="chart-bars">
+                <div class="bar-item">
+                  <div class="bar" style="height: 45%"></div>
+                  <small>Mon</small>
+                </div>
+
+                <div class="bar-item">
+                  <div class="bar" style="height: 70%"></div>
+                  <small>Tue</small>
+                </div>
+
+                <div class="bar-item">
+                  <div class="bar" style="height: 35%"></div>
+                  <small>Wed</small>
+                </div>
+
+                <div class="bar-item">
+                  <div class="bar" style="height: 85%"></div>
+                  <small>Thu</small>
+                </div>
+
+                <div class="bar-item">
+                  <div class="bar active-bar" style="height: 60%"></div>
+                  <small>Fri</small>
+                </div>
+
+                <div class="bar-item">
+                  <div class="bar" style="height: 92%"></div>
+                  <small>Sat</small>
+                </div>
+
+                <div class="bar-item">
+                  <div class="bar" style="height: 50%"></div>
+                  <small>Sun</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="spending-total">
+              <div>
+                <small> Total Spent </small>
+
+                <strong id="totalSpent"> ₹18,420 </strong>
+              </div>
+
+              <span class="positive"> ↓ 8.4% less </span>
+            </div>
+          </section>
+        </div>
+
+        <!-- ================= CARDS ================= -->
+
+        <section id="cards">
+          <div class="section-title">
+            <div>
+              <small> Payment Methods </small>
+
+              <h2>My Cards</h2>
+            </div>
+
+            <button onclick="showToast('New card request submitted')">
+              + Add Card
+            </button>
+          </div>
+
+          <div class="cards-grid">
+            <div class="bank-card">
+              <div class="card-brand">
+                <span> NovaBank </span>
+
+                <strong> VISA </strong>
+              </div>
+
+              <div class="chip">▦</div>
+
+              <h3>•••• •••• •••• 4829</h3>
+
+              <div class="card-bottom">
+                <div>
+                  <small> Card Holder </small>
+
+                  <strong id="cardHolder"> ARMAN KHAN </strong>
+                </div>
+
+                <div>
+                  <small> Expires </small>
+
+                  <strong> 08/29 </strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="bank-card second-card">
+              <div class="card-brand">
+                <span> NovaBank </span>
+
+                <strong> VISA </strong>
+              </div>
+
+              <div class="chip">▦</div>
+
+              <h3>•••• •••• •••• 9172</h3>
+
+              <div class="card-bottom">
+                <div>
+                  <small> Card Holder </small>
+
+                  <strong id="cardHolder2"> ARMAN KHAN </strong>
+                </div>
+
+                <div>
+                  <small> Expires </small>
+
+                  <strong> 12/30 </strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= ACCOUNTS ================= -->
+
+        <section class="accounts" id="accounts">
+          <div class="section-title">
+            <div>
+              <small> Financial Overview </small>
+
+              <h2>My Accounts</h2>
+            </div>
+          </div>
+
+          <div class="account-grid">
+            <div class="account-card">
+              <div class="account-top">
+                <span class="account-icon"> ₹ </span>
+
+                <span> ••4829 </span>
+              </div>
+
+              <small> Savings Account </small>
+
+              <h2 id="savingBalance">₹84,560.00</h2>
+
+              <div class="account-progress">
+                <div></div>
+              </div>
+
+              <p>Your savings account</p>
+            </div>
+
+            <div class="account-card">
+              <div class="account-top">
+                <span class="account-icon"> ◈ </span>
+
+                <span> ••9172 </span>
+              </div>
+
+              <small> Digital Wallet </small>
+
+              <h2>₹12,850.00</h2>
+
+              <div class="account-progress wallet">
+                <div></div>
+              </div>
+
+              <p>Available wallet balance</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer>
+          <strong> NovaBank </strong>
+
+          <span> Smart Digital Banking — College Project </span>
+
+          <span> © 2026 NovaBank </span>
+        </footer>
+      </section>
+    </main>
+
+    <!-- ================= TRANSFER MODAL ================= -->
+
+    <div class="modal" id="transferModal">
+      <div class="modal-box">
+        <button class="close-modal" onclick="closeTransfer()">×</button>
+
+        <div class="modal-icon">↗</div>
+
+        <h2>Quick Transfer</h2>
+
+        <p>Send demo money to another user.</p>
+
+        <form id="transferForm">
+          <label> Recipient Name </label>
+
+          <input
+            type="text"
+            id="recipient"
+            placeholder="Enter recipient name"
+            required
+          />
+
+          <label> Amount </label>
+
+          <input
+            type="number"
+            id="transferAmount"
+            placeholder="₹ Enter amount"
+            min="1"
+            required
+          />
+
+          <label> Note </label>
+
+          <input type="text" id="transferNote" placeholder="What's this for?" />
+
+          <button type="submit" class="transfer-submit">
+            Transfer Money →
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= TOAST ================= -->
+
+    <div class="toast" id="toast">
+      <span> ✓ </span>
+
+      <p>Success</p>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
